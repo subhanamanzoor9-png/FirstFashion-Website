@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Page</title>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+h1, h2, h3, .logo {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(247, 241, 234, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(184, 145, 94, 0.16);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold-dark);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text);
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold-dark);
+}
+
+.cart1-icon{
+    font-size:25px;
+    cursor:pointer;
+}
+
+.cart1-icon:hover{
+    transform:scale(1.1);
+    transition:0.3s;
+}
+/* MAIN LAYOUT */
+
+.main{
+    display:flex;
+    padding:20px;
+    gap:20px;
+}
+
+/* LEFT FILTER */
+
+.filter-section{
+    width:250px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    height:fit-content;
+}
+
+.filter-section h2{
+    margin-bottom:20px;
+    color:#222;
+}
+
+.filter-box{
+    margin-bottom:25px;
+}
+
+.filter-box h3{
+    margin-bottom:10px;
+    color:#444;
+}
+
+.filter-box label{
+    display:block;
+    margin-bottom:8px;
+    color:#555;
+    cursor:pointer;
+}
+
+/* RIGHT PRODUCT SECTION */
+
+.products-section{
+    flex:1;
+}
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+/* PRODUCT CARD */
+
+.products{
+padding:60px;
+}
+
+.products h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+}
+
+.card2-container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.card2{
+background:white;
+padding:15px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+transition:.5s;
+}
+
+.card2:hover{
+transform:translateY(-10px);
+}
+
+.card2 img{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card2 h3{
+margin-top:10px;
+}
+
+.card2 p{
+margin:10px 0;
+}
+
+.card2 a{
+display:inline-block;
+padding:10px 25px;
+background:#ff4d88;
+color:white;
+text-decoration:none;
+border-radius:25px;
+}
+.buy-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#0d6efd;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.buy-btn:hover{
+    background:#084298;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .main{
+        flex-direction:column;
+    }
+
+    .filter-section{
+        width:100%;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+
+    .products-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+
+
+</style>
+</head>
+
+
+<body>
+    
+  <header>
+    <div class="container navbar">
+      <div class="logo">First Fashion</div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="new-arrivals.html">New Arrivals</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+       <div class="cart1-icon">
+        <a href="card.html">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </a>
+    </div>
+    </div>
+  </header>
+
+<div class="main">
+
+    <!-- LEFT FILTER -->
+    <div class="filter-section">
+
+        <h2>Filters</h2>
+
+        <div class="filter-box">
+            <h3>Category</h3>
+
+            <label><input type="checkbox"> Velvet Signature Dress</label>
+            <label><input type="checkbox"> New Season Blazer</label>
+            <label><input type="checkbox"> Luxury Co ord Set</label>
+            <label><input type="checkbox"> Premium Street Jacket</label>
+            <label><input type="checkbox"> Royal Silk Collection</label>
+            <label><input type="checkbox"> Elegant Fashion Suit</label>
+        </div>
+
+        <div class="filter-box">
+            <h3>Size</h3>
+
+            <label><input type="checkbox"> Small</label>
+            <label><input type="checkbox"> Medium</label>
+            <label><input type="checkbox"> Large</label>
+        </div>
+
+        <div class="filter-box">
+            <h3>Color</h3>
+
+            <label><input type="checkbox"> Black</label>
+            <label><input type="checkbox"> White</label>
+            <label><input type="checkbox"> Red</label>
+        </div>
+
+    </div>
+
+    <!-- RIGHT PRODUCTS -->
+      <section class="products" id="product">
+
+<h2>Our Products</h2>
+
+<div class="card2-container">
+
+
+<div class="card2">
+
+<img src="https://images.pexels.com/photos/34495584/pexels-photo-34495584.jpeg?_gl=1*1c41xr9*_ga*MTU4NjUzMTA0MC4xNzc4NjEzOTM0*_ga_8JE65Q40S6*czE3NzkwOTExMDgkbzgkZzEkdDE3NzkwOTE2OTgkajI1JGwwJGgw">
+
+<h3>Velvet Signature Dress</h3>
+
+<p>Luxury fashion wear collection</p>
+
+<a href="product1.html">View</a>
+
+</div>
+
+
+<div class="card2">
+
+<img src="https://images.pexels.com/photos/14931583/pexels-photo-14931583.jpeg">
+
+<h3>New Season Blazer</h3>
+
+<p>Modern premium blazer</p>
+
+<a href="product2.html">View</a>
+
+</div>
+
+
+<div class="card2">
+
+<img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80">
+
+<h3>Luxury Co ord Set</h3>
+
+<p>Elegant fashion collection</p>
+
+<a href="product3.html">View</a>
+
+</div>
+
+
+<div class="card2">
+
+<img src="https://images.pexels.com/photos/15166758/pexels-photo-15166758.png?_gl=1*12fovhc*_ga*MTU4NjUzMTA0MC4xNzc4NjEzOTM0*_ga_8JE65Q40S6*czE3NzkwMzA5MDckbzckZzEkdDE3NzkwMzI4OTIkajYwJGwwJGgw">
+
+<h3>Premium Street Jacket</h3>
+
+<p>Street style premium wear</p>
+
+<a href="product4.html">View</a>
+
+</div>
+
+
+<div class="card2">
+
+<img src="https://images.pexels.com/photos/7172569/pexels-photo-7172569.jpeg?_gl=1*3wz9kp*_ga*MTU4NjUzMTA0MC4xNzc4NjEzOTM0*_ga_8JE65Q40S6*czE3NzkwMzA5MDckbzckZzEkdDE3NzkwMzMzOTkkajYwJGwwJGgw">
+
+<h3>Royal Silk Collection</h3>
+
+<p>Premium silk fashion</p>
+
+<a href="product5.html">View</a>
+
+</div>
+
+
+<div class="card2">
+
+<img src="https://i.pinimg.com/736x/93/58/e2/9358e2dcf15a8f7c4fd7ad73c47a9f19.jpg">
+
+<h3>Elegant Fashion Suit</h3>
+
+<p>Modern stylish suit</p>
+
+<a href="product6.html">View</a>
+
+</div>
+</div>
+
+</section>
+
+    
+</body>
+</html>

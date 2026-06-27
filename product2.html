@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Signature Dress | First Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 40px 0; }
+    .product-image img { width: 100%; height: 600px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .product-info h1 { font-size: 42px; margin-bottom: 8px; }
+    .product-info .brand-label { font-size: 13px; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+    .product-info .detail-price { font-size: 32px; color: var(--gold-dark); font-weight: 600; margin-bottom: 20px; }
+    .product-info .detail-desc { color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+    .product-info .features-list { list-style: none; margin-bottom: 24px; }
+    .product-info .features-list li { padding: 8px 0; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+    .product-info .features-list li strong { color: var(--text); }
+    .option-group { margin-bottom: 20px; }
+    .option-group label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .option-group select, .option-group input { width: 100%; max-width: 300px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: white; font-size: 15px; }
+    .product-actions { display: flex; gap: 14px; margin-top: 24px; }
+    .download-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--gold-dark); font-size: 14px; }
+    .download-link:hover { text-decoration: underline; }
+    .related-section { padding: 60px 0; }
+    @media (max-width: 768px) { .product-detail { grid-template-columns: 1fr; gap: 30px; } .product-image img { height: 400px; } .product-info h1 { font-size: 32px; } .product-actions { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo">First Fashion</div>
+     
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collection.html">Collections</a>
+        <a href="new-arrivals.html">New Arrivals</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="cart-icon"><a href="card.html"><i class="fa-solid fa-bag-shopping"></i></a></div>
+    </div>
+  </header>
+  <section class="section">
+    <div class="container">
+      <div class="product-detail">
+        <div class="product-image"><img src="https://images.pexels.com/photos/34495584/pexels-photo-34495584.jpeg" alt="Velvet Signature Dress"></div>
+        <div class="product-info">
+          <div class="brand-label">LAKME</div>
+          <h1>Velvet Signature Dress</h1>
+          <div class="detail-price">₹5,499</div>
+          <p class="detail-desc">Premium luxury fashion dress designed with elegant styling and modern fashion trends. The velvet texture adds a rich, sophisticated feel perfect for evening events and special occasions.</p>
+          <ul class="features-list">
+            <li><strong>Brand</strong> LAKME</li>
+            <li><strong>Material</strong> Premium Velvet</li>
+            <li><strong>Fit</strong> Regular Fit</li>
+            <li><strong>Occasion</strong> Evening / Party</li>
+            <li><strong>Color</strong> Black, Red</li>
+            <li><strong>Available Sizes</strong> S, M, L</li>
+          </ul>
+          <div class="option-group"><label>Size</label><select><option>Small</option><option selected>Medium</option><option>Large</option></select></div>
+          <div class="option-group"><label>Color</label><select><option>Black</option><option>Red</option></select></div>
+          <div class="option-group"><label>Quantity</label><input type="number" value="1" min="1" max="10"></div>
+          <div class="product-actions">
+            <a href="card.html" class="btn btn-primary" onclick="addToCart('Velvet Signature Dress', '₹5,499')">Add to Cart</a>
+            <a href="compare.html" class="btn btn-outline light-btn">Compare</a>
+          </div>
+          <a href="assets/product1-details.doc" class="download-link" download><i class="fa-solid fa-file-word"></i> Download Detailed Features (Word Document)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="related-section">
+    <div class="container">
+      <div class="section-title"><span>You May Also Like</span><h2>Related Products</h2></div>
+      <div class="grid">
+        <div class="card"><img src="https://images.pexels.com/photos/14931583/pexels-photo-14931583.jpeg" alt="New Season Blazer"><div class="card-content"><h3>New Season Blazer</h3><div class="price">₹4,299</div><div class="cta-row" style="justify-content:center; margin-top:16px;"><a href="product2.html" class="btn btn-primary">View</a></div></div></div>
+        <div class="card"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Luxury Co-ord Set"><div class="card-content"><h3>Luxury Co-ord Set</h3><div class="price">₹3,699</div><div class="cta-row" style="justify-content:center; margin-top:16px;"><a href="product3.html" class="btn btn-primary">View</a></div></div></div>
+        <div class="card"><img src="https://i.pinimg.com/736x/93/58/e2/9358e2dcf15a8f7c4fd7ad73c47a9f19.jpg" alt="Elegant Fashion Suit"><div class="card-content"><h3>Elegant Fashion Suit</h3><div class="price">₹7,699</div><div class="cta-row" style="justify-content:center; margin-top:16px;"><a href="product6.html" class="btn btn-primary">View</a></div></div></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box"><h2>First Fashion</h2><p>Discover timeless silhouettes and premium fashion crafted for modern sophistication.</p></div>
+      <div class="footer-box"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="collection.html">Collections</a></li><li><a href="new-arrivals.html">New Arrivals</a></li><li><a href="about.html">About</a></li></ul></div>
+      <div class="footer-box"><h3>Customer Care</h3><ul><li><a href="contact.html">Contact Us</a></li><li><a href="compare.html">Compare Products</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQs</a></li></ul></div>
+      <div class="footer-box"><h3>Follow Us</h3><div class="socials"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">Twitter</a></div></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 First Fashion — Designed for timeless luxury</p></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

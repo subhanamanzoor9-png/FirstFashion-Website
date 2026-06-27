@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Fashion | Collections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .brand-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 30px;
+      margin-bottom: 40px;
+    }
+    .brand-tab {
+      padding: 14px 32px;
+      border: 2px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      cursor: pointer;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: 0.3s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .brand-tab:hover,
+    .brand-tab.active {
+      background: var(--gold-dark);
+      color: white;
+      border-color: var(--gold-dark);
+    }
+    .brand-products {
+      display: none;
+    }
+    .brand-products.active {
+      display: block;
+    }
+    .brand-hero {
+      text-align: center;
+      padding: 20px 0 40px;
+    }
+    .brand-hero h2 {
+      font-size: 42px;
+      color: var(--gold-dark);
+    }
+    .brand-hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 8px auto 0;
+    }
+    @media (max-width: 768px) {
+      .brand-tab {
+        padding: 10px 20px;
+        font-size: 12px;
+        letter-spacing: 1px;
+      }
+      .brand-hero h2 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">First Fashion</div>
+     
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collection.html" class="active">Collections</a>
+        <a href="new-arrivals.html">New Arrivals</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="cart-icon">
+        <a href="card.html">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="page-hero">
+        <h1>Shop By Brand</h1>
+        <p>Explore our curated collections from the world's most prestigious fashion houses. Select a brand to view their exclusive products.</p>
+      </div>
+
+      <div class="brand-tabs">
+        <button class="brand-tab active" onclick="showBrand('all', this)">All Brands</button>
+        <button class="brand-tab" onclick="showBrand('lakme', this)">LAKME</button>
+        <button class="brand-tab" onclick="showBrand('nike', this)">NIKE</button>
+        <button class="brand-tab" onclick="showBrand('gucci', this)">GUCCI</button>
+        <button class="brand-tab" onclick="showBrand('zara', this)">ZARA</button>
+        <button class="brand-tab" onclick="showBrand('adidas', this)">ADIDAS</button>
+      </div>
+
+      <div id="all-brands" class="brand-products active">
+        <div class="grid">
+          <div class="card">
+            <img src="https://images.pexels.com/photos/34495584/pexels-photo-34495584.jpeg" alt="Velvet Signature Dress">
+            <div class="card-content">
+              <div style="font-size:12px; color:var(--gold-dark); text-transform:uppercase; letter-spacing:1px;">LAKME</div>
+              <h3>Velvet Signature Dress</h3>
+              <p>Soft texture and elevated silhouette for evening elegance.</p>
+              <div class="price">₹5,499</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product1.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.pexels.com/photos/14931583/pexels-photo-14931583.jpeg" alt="New Season Blazer">
+            <div class="card-content">
+              <div style="font-size:12px; color:var(--gold-dark); text-transform:uppercase; letter-spacing:1px;">NIKE</div>
+              <h3>New Season Blazer</h3>
+              <p>Tailored precision with premium texture and fit.</p>
+              <div class="price">₹4,299</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product2.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Luxury Co-ord Set">
+            <div class="card-content">
+              <div style="font-size:12px; color:var(--gold-dark); text-transform:uppercase; letter-spacing:1px;">GUCCI</div>
+              <h3>Luxury Co-ord Set</h3>
+              <p>Modern fashion statement with minimal luxury finish.</p>
+              <div class="price">₹3,699</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product3.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.pexels.com/photos/15166758/pexels-photo-15166758.png" alt="Premium Street Jacket">
+            <div class="card-content">
+              <div style="font-size:12px; color:var(--gold-dark); text-transform:uppercase; letter-spacing:1px;">ZARA</div>
+              <h3>Premium Street Jacket</h3>
+              <p>Modern style with everyday comfort.</p>
+              <div class="price">₹6,999</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product4.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://images.pexels.com/photos/7172569/pexels-photo-7172569.jpeg" alt="Royal Silk Collection">
+            <div class="card-content">
+              <div style="font-size:12px; color:var(--gold-dark); text-transform:uppercase; letter-spacing:1px;">ADIDAS</div>
+              <h3>Royal Silk Collection</h3>
+              <p>Luxury style with elegant comfort.</p>
+              <div class="price">₹5,299</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product5.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://i.pinimg.com/736x/93/58/e2/9358e2dcf15a8f7c4fd7ad73c47a9f19.jpg" alt="Elegant Fashion Suit">
+            <div class="card-content">
+              <div style="font-size:12px; color:var(--gold-dark); text-transform:uppercase; letter-spacing:1px;">LAKME</div>
+              <h3>Elegant Fashion Suit</h3>
+              <p>Sophisticated style with premium comfort.</p>
+              <div class="price">₹7,699</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product6.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lakme" class="brand-products">
+        <div class="brand-hero">
+          <h2>LAKME Collection</h2>
+          <p>India's leading beauty and fashion brand offering premium cosmetics and fashion essentials.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <img src="https://images.pexels.com/photos/34495584/pexels-photo-34495584.jpeg" alt="Velvet Signature Dress">
+            <div class="card-content">
+              <h3>Velvet Signature Dress</h3>
+              <p>Soft texture and elevated silhouette for evening elegance.</p>
+              <div class="price">₹5,499</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product1.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://i.pinimg.com/736x/93/58/e2/9358e2dcf15a8f7c4fd7ad73c47a9f19.jpg" alt="Elegant Fashion Suit">
+            <div class="card-content">
+              <h3>Elegant Fashion Suit</h3>
+              <p>Sophisticated style with premium comfort.</p>
+              <div class="price">₹7,699</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product6.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="nike" class="brand-products">
+        <div class="brand-hero">
+          <h2>NIKE Collection</h2>
+          <p>Global sportswear leader combining athletic performance with street-style fashion.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <img src="https://images.pexels.com/photos/14931583/pexels-photo-14931583.jpeg" alt="New Season Blazer">
+            <div class="card-content">
+              <h3>New Season Blazer</h3>
+              <p>Tailored precision with premium texture and fit.</p>
+              <div class="price">₹4,299</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product2.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="gucci" class="brand-products">
+        <div class="brand-hero">
+          <h2>GUCCI Collection</h2>
+          <p>Italian luxury fashion house known for high-end designer clothing and accessories.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Luxury Co-ord Set">
+            <div class="card-content">
+              <h3>Luxury Co-ord Set</h3>
+              <p>Modern fashion statement with minimal luxury finish.</p>
+              <div class="price">₹3,699</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product3.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="zara" class="brand-products">
+        <div class="brand-hero">
+          <h2>ZARA Collection</h2>
+          <p>Contemporary fashion brand offering trendy and affordable modern clothing.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <img src="https://images.pexels.com/photos/15166758/pexels-photo-15166758.png" alt="Premium Street Jacket">
+            <div class="card-content">
+              <h3>Premium Street Jacket</h3>
+              <p>Modern style with everyday comfort.</p>
+              <div class="price">₹6,999</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product4.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="adidas" class="brand-products">
+        <div class="brand-hero">
+          <h2>ADIDAS Collection</h2>
+          <p>Iconic sportswear brand blending performance technology with lifestyle fashion.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <img src="https://images.pexels.com/photos/7172569/pexels-photo-7172569.jpeg" alt="Royal Silk Collection">
+            <div class="card-content">
+              <h3>Royal Silk Collection</h3>
+              <p>Luxury style with elegant comfort.</p>
+              <div class="price">₹5,299</div>
+              <div class="cta-row" style="justify-content:center; margin-top:16px;">
+                <a href="product5.html" class="btn btn-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box">
+        <h2>First Fashion</h2>
+        <p>Discover timeless silhouettes and premium fashion crafted for modern sophistication.</p>
+      </div>
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="collection.html">Collections</a></li>
+          <li><a href="new-arrivals.html">New Arrivals</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-box">
+        <h3>Customer Care</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="compare.html">Compare Products</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-box">
+        <h3>Follow Us</h3>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 First Fashion — Designed for timeless luxury</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function showBrand(brand, btn) {
+      document.querySelectorAll('.brand-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.brand-products').forEach(p => p.classList.remove('active'));
+      document.getElementById(brand === 'all' ? 'all-brands' : brand).classList.add('active');
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const brandParam = params.get('brand');
+    if (brandParam) {
+      const tab = document.querySelector('.brand-tab[onclick*="' + brandParam + '"]');
+      if (tab) tab.click();
+    }
+  </script>
+</body>
+</html>

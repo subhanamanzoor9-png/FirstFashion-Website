@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Fashion | Shopping Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-container {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 40px;
+      padding: 40px 0;
+    }
+    .cart-items {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+    .cart-items h2 {
+      font-size: 32px;
+      margin-bottom: 24px;
+    }
+    .cart-item {
+      display: flex;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .cart-item img {
+      width: 120px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .cart-item-details {
+      flex: 1;
+    }
+    .cart-item-details h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .cart-item-details .item-brand {
+      font-size: 12px;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .cart-item-details .item-meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-control button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+    .qty-control button:hover {
+      background: var(--gold-dark);
+      color: white;
+    }
+    .qty-control span {
+      width: 40px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .remove-btn {
+      color: #e74c3c;
+      cursor: pointer;
+      font-size: 14px;
+      background: none;
+      border: none;
+    }
+    .remove-btn:hover {
+      text-decoration: underline;
+    }
+    .item-price {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold-dark);
+      min-width: 100px;
+      text-align: right;
+    }
+    .cart-summary {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+    .cart-summary h3 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+    }
+    .summary-row.total {
+      border-bottom: none;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      padding-top: 16px;
+    }
+    .promo-input {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .promo-input input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .promo-input button {
+      padding: 12px 20px;
+      background: var(--gold-dark);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .checkout-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: white;
+      border: none;
+      border-radius: 999px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    .checkout-btn:hover {
+      transform: translateY(-2px);
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .empty-cart i {
+      font-size: 60px;
+      color: var(--line);
+      margin-bottom: 20px;
+    }
+    .empty-cart h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+    .empty-cart p {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    @media (max-width: 992px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+      .cart-summary {
+        position: static;
+      }
+    }
+    @media (max-width: 600px) {
+      .cart-item {
+        flex-direction: column;
+      }
+      .cart-item img {
+        width: 100%;
+        height: 200px;
+      }
+      .item-price {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">First Fashion</div>
+      
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="collection.html">Collections</a>
+        <a href="new-arrivals.html">New Arrivals</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="cart-icon">
+        <a href="card.html">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="page-hero">
+        <h1>Shopping Cart</h1>
+        <p>Review your selected items and proceed to checkout.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="cart-container">
+        <div class="cart-items" id="cartItems">
+          <h2>Your Cart (<span id="cartCount">3</span> items)</h2>
+
+          <div class="cart-item">
+            <img src="https://images.pexels.com/photos/34495584/pexels-photo-34495584.jpeg" alt="Velvet Signature Dress">
+            <div class="cart-item-details">
+              <div class="item-brand">LAKME</div>
+              <h3>Velvet Signature Dress</h3>
+              <div class="item-meta">Size: Medium | Color: Black</div>
+              <div class="cart-item-actions">
+                <div class="qty-control">
+                  <button onclick="changeQty(this, -1)">-</button>
+                  <span>1</span>
+                  <button onclick="changeQty(this, 1)">+</button>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)"><i class="fa-solid fa-trash"></i> Remove</button>
+              </div>
+            </div>
+            <div class="item-price">₹5,499</div>
+          </div>
+
+          <div class="cart-item">
+            <img src="https://images.pexels.com/photos/14931583/pexels-photo-14931583.jpeg" alt="New Season Blazer">
+            <div class="cart-item-details">
+              <div class="item-brand">NIKE</div>
+              <h3>New Season Blazer</h3>
+              <div class="item-meta">Size: Large | Color: Navy</div>
+              <div class="cart-item-actions">
+                <div class="qty-control">
+                  <button onclick="changeQty(this, -1)">-</button>
+                  <span>1</span>
+                  <button onclick="changeQty(this, 1)">+</button>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)"><i class="fa-solid fa-trash"></i> Remove</button>
+              </div>
+            </div>
+            <div class="item-price">₹4,299</div>
+          </div>
+
+          <div class="cart-item">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Luxury Co-ord Set">
+            <div class="cart-item-details">
+              <div class="item-brand">GUCCI</div>
+              <h3>Luxury Co-ord Set</h3>
+              <div class="item-meta">Size: Small | Color: White</div>
+              <div class="cart-item-actions">
+                <div class="qty-control">
+                  <button onclick="changeQty(this, -1)">-</button>
+                  <span>2</span>
+                  <button onclick="changeQty(this, 1)">+</button>
+                </div>
+                <button class="remove-btn" onclick="removeItem(this)"><i class="fa-solid fa-trash"></i> Remove</button>
+              </div>
+            </div>
+            <div class="item-price">₹7,398</div>
+          </div>
+
+        </div>
+
+        <div class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">₹17,196</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax (18% GST)</span>
+            <span id="tax">₹3,095</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="total">₹20,291</span>
+          </div>
+
+          <button class="checkout-btn" onclick="handleCheckout()">Proceed to Checkout</button>
+
+          <div class="promo-input">
+            <input type="text" placeholder="Promo Code" id="promoInput">
+            <button onclick="handlePromoApply()">Apply</button>
+          </div>
+
+          <div style="text-align:center; margin-top:16px;">
+            <a href="shop.html" style="color:var(--gold-dark); font-size:14px;">Continue Shopping</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-box">
+        <h2>First Fashion</h2>
+        <p>Discover timeless silhouettes and premium fashion crafted for modern sophistication.</p>
+      </div>
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="collection.html">Collections</a></li>
+          <li><a href="new-arrivals.html">New Arrivals</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-box">
+        <h3>Customer Care</h3>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="compare.html">Compare Products</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-box">
+        <h3>Follow Us</h3>
+        <div class="socials">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 First Fashion — Designed for timeless luxury</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    function changeQty(btn, delta) {
+      const span = btn.parentElement.querySelector('span');
+      let qty = parseInt(span.textContent) + delta;
+      if (qty < 1) qty = 1;
+      if (qty > 10) qty = 10;
+      span.textContent = qty;
+    }
+
+    function removeItem(btn) {
+      const item = btn.closest('.cart-item');
+      const name = item.querySelector('h3').textContent;
+      item.remove();
+      handleRemoveItem(name);
+      updateCart();
+    }
+
+    function updateCart() {
+      const items = document.querySelectorAll('.cart-item');
+      document.getElementById('cartCount').textContent = items.length;
+      if (items.length === 0) {
+        document.getElementById('cartItems').innerHTML = '<div class="empty-cart"><i class="fa-solid fa-bag-shopping"></i><h2>Your cart is empty</h2><p>Looks like you have not added anything to your cart yet.</p><a href="shop.html" class="btn btn-primary">Shop Now</a></div>';
+      }
+    }
+  </script>
+</body>
+</html>
